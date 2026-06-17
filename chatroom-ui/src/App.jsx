@@ -1,34 +1,28 @@
-import {
-  Redirect,
-  Route,
-  BrowserRouter as Router,
-  Switch,
-  useHistory,
-} from "react-router-dom";
+import { Redirect, Route, Switch } from "react-router-dom";
 import { Login } from "./Layout/Login";
 import { ChatPage2 } from "./Layout/ChatPage2";
-function App() {
-  const history = useHistory();
 
-  if (localStorage.getItem("chat-username")) {
-    history.push("/chat");
-  } else history.push("/login");
+function App() {
+  const isLoggedIn = !!localStorage.getItem("chat-username");
 
   return (
-    <Router>
-      <Switch>
-        <Route exact path={"/"}>
-          <Redirect to={"/login"}></Redirect>
-        </Route>
-        <Route path={"/login"}>
-          <Login></Login>
-        </Route>
+    <Switch>
+      <Route exact path="/">
+        {isLoggedIn ? <Redirect to="/chat" /> : <Redirect to="/login" />}
+      </Route>
 
-        <Route path={"/chat"}>
-          <ChatPage2></ChatPage2>
-        </Route>
-      </Switch>
-    </Router>
+      <Route path="/login">
+        {isLoggedIn ? <Redirect to="/chat" /> : <Login />}
+      </Route>
+
+      <Route path="/chat">
+        {isLoggedIn ? <ChatPage2 /> : <Redirect to="/login" />}
+      </Route>
+
+      <Route path="*">
+        <Redirect to="/" />
+      </Route>
+    </Switch>
   );
 }
 
