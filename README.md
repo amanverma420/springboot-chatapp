@@ -11,8 +11,14 @@ A modern real‑time chat application built with **Spring Boot** (WebSocket & ST
 - Secure authentication flow
 
 ## Screenshots
-![Login Screen](images/login_screen.png)
-![Chatroom Screen](images/chatroom_screen.png)
+### Login Screen
+![Login Screen](login_screen.png)
+
+### Global Chatroom Interface
+![Chatroom Screen](chatroom_screen.png)
+
+### Active Messaging Feed
+![Active Chat](chat_active.png)
 
 ## Installation
 ### Backend (Spring Boot)

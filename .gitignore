@@ -1,0 +1,12 @@
+# Backend
+/target/
+*.jar
+*.log
+
+# Frontend
+/node_modules/
+/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
