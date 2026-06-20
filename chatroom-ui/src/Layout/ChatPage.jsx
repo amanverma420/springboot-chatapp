@@ -18,7 +18,8 @@ export const ChatPage = () => {
     setMessages((prev) => [temp, ...prev]);
   }
   function connect() {
-    let socket = new SockJS("http://localhost:8080/ws");
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+    let socket = new SockJS(`${BACKEND_URL}/ws`);
 
     stompClient = Stomp.over(socket);
 
