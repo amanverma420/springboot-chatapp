@@ -143,8 +143,11 @@ export const ChatPage2 = () => {
   };
 
   const connect = () => {
-    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
-    let sock = new SockJS(`${BACKEND_URL}/ws`);
+    let backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+    if (backendUrl.endsWith("/")) {
+      backendUrl = backendUrl.slice(0, -1);
+    }
+    let sock = new SockJS(`${backendUrl}/ws`);
     stompClient = over(sock);
     stompClient.connect({}, onConnect, onError);
   };
