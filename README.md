@@ -1,5 +1,7 @@
 # Spring Boot Chat Application
 
+🚀 **Live App**: [springboot-chatapp-iota.vercel.app](https://springboot-chatapp-iota.vercel.app)
+
 ## Overview
 A modern real‑time chat application built with **Spring Boot** (WebSocket & STOMP) on the backend and a **React + Vite** frontend. The UI has been refreshed with a premium dark‑mode glass‑morphic design, ensuring high contrast and readability.
 
